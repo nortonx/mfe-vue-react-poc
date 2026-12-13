@@ -10,3 +10,7 @@ pnpm workspace: `apps/host` (Vue 3, :5173), `apps/remote-vue` (:5174), `apps/rem
 - `dts: false` on every federation config; remote types live in `apps/host/src/remotes.d.ts`. Update it when an exposed module's props or signature change.
 - Do not set `manualChunks` or `codeSplitting` options: they break the federation bootstrap order.
 - Playwright output goes to `evidence/` (git-ignored).
+- `typescript` in host and remote-vue is an alias to `@typescript/typescript6`: `vue-tsc` cannot use TS 7 (no compiler JS API). remote-react uses TS 7. Do not "upgrade" the alias to `typescript@7`.
+- pnpm 12 enforces a 24h `minimumReleaseAge`. A release younger than that fails install; pick the previous version instead of adding `minimumReleaseAgeExclude`.
+- Biome formats Markdown too (tables get padded). Run `pnpm format` before committing docs; the pre-commit hook does it for staged files.
+- Lefthook pre-commit runs Biome, typecheck and unit tests. E2E runs in CI only.
