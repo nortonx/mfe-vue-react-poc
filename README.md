@@ -51,7 +51,7 @@ Both sides remove their listeners on unmount.
 | Remote types      | `dts: false` plus `apps/host/src/remotes.d.ts`      | Type fetching cannot fail or slow the host when a remote is down.                                           |
 | Deploy            | Coolify (self-hosted PaaS), one nginx image per app | One Compose deploy ships all three apps; nginx sends `Access-Control-Allow-Origin` for cross-origin chunks. |
 
-Tooling: pnpm workspaces, Vitest (Vite's test runner) + Vue Test Utils, Playwright, Biome (lint and format), Lefthook (pre-commit hooks), GitHub Actions (audit, lint, typecheck, tests, build, E2E). TypeScript 7 in remote-react; TS 6 in the Vue apps until `vue-tsc` supports TS 7.
+Tooling: pnpm workspaces, Vitest (Vite's test runner) + Vue Test Utils, Playwright, Biome (lint and format), Lefthook (pre-commit hooks), GitHub Actions (audit, lint, typecheck, tests, build, E2E on the dev servers and on the Docker images, then a Coolify deploy on push to `main`). TypeScript 7 in remote-react; TS 6 in the Vue apps until `vue-tsc` supports TS 7.
 
 ## Run
 
@@ -78,7 +78,7 @@ Remote outage demo: `pnpm --filter host --filter remote-react --parallel dev` le
 ## Known limits
 
 - Remote URLs are baked into the host at build time; moving a remote means rebuilding the host.
-- CI runs E2E against dev servers only, and does not deploy.
+- CI tests images built with localhost remote URLs; Coolify rebuilds the commit with the live URLs, so deployed images differ from tested ones.
 - React is not shared with the host (the host has no React).
 - `pnpm audit` ignores 4 moderate test-only advisories (see `pnpm-workspace.yaml`).
 - Out of scope: SSR/Nuxt, auth, real APIs, versioned remotes, CDN.

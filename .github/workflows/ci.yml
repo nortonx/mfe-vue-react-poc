@@ -26,8 +26,35 @@ jobs:
       - run: pnpm build
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm e2e
+      - run: docker compose build
+        env:
+          COMPOSE_PROJECT_NAME: mfe
+          REMOTE_VUE_URL: http://localhost:5174
+          REMOTE_REACT_URL: http://localhost:5175
+      - run: |
+          docker run -d -p 5173:80 mfe-host
+          docker run -d -p 5174:80 mfe-remote-vue
+          docker run -d -p 5175:80 mfe-remote-react
+          curl -sSf --retry 10 --retry-all-errors -o /dev/null http://localhost:5175/remoteEntry.js
+      - run: pnpm e2e
+        env:
+          E2E_EXTERNAL: "1"
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: playwright-results
           path: evidence/playwright/
+
+  deploy:
+    needs: ci
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - run: >
+          curl -sS --fail-with-body --request POST "$COOLIFY_URL/api/v1/deploy"
+          --header "Authorization: Bearer $COOLIFY_TOKEN"
+          --header "Content-Type: application/json"
+          --data '{"uuid":"9r3xdrwlk2vf9rtp8ugn3bys"}'
+        env:
+          COOLIFY_URL: ${{ secrets.COOLIFY_URL }}
+          COOLIFY_TOKEN: ${{ secrets.COOLIFY_TOKEN }}

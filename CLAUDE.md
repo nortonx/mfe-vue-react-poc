@@ -17,3 +17,6 @@ pnpm workspace: `apps/host` (Vue 3, :5173), `apps/remote-vue` (:5174), `apps/rem
 - Host remote URLs are build-time env vars (`REMOTE_VUE_URL`, `REMOTE_REACT_URL`, defaults in `docker-compose.yaml`). Rebuild the host after changing a remote's domain.
 - `nginx.conf` must keep `Access-Control-Allow-Origin`: without it the host cannot load remote chunks cross-origin.
 - The `Dockerfile` installs with `--ignore-scripts` because `.dockerignore` drops `.git` and `lefthook install` needs it.
+- `E2E_EXTERNAL=1` makes Playwright skip `webServer` and test apps already running on 5173 to 5175 (the Docker image step in CI). Without it, `CI=1` starts dev servers and fails on the busy ports.
+- The CI readiness `curl` for the images needs `--retry-all-errors`: docker-proxy resets connections until nginx is up, and `--retry-connrefused` does not retry a reset.
+- The `deploy` job calls `POST /api/v1/deploy` for Coolify app `9r3xdrwlk2vf9rtp8ugn3bys` with the `COOLIFY_URL` and `COOLIFY_TOKEN` secrets (token needs deploy permission). A recreated Coolify app needs its new uuid in `ci.yml`.
