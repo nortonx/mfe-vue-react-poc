@@ -31,11 +31,7 @@ onBeforeUnmount(() => window.removeEventListener('cart:add', onCartAdd))
   </main>
 </template>
 
-<style>
-body {
-  font-family: system-ui, sans-serif;
-  margin: 0;
-}
+<style scoped>
 header {
   display: flex;
   gap: 1.5rem;

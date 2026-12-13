@@ -1,2 +1,16 @@
 packages:
   - apps/*
+
+# lefthook's postinstall only installs git hooks; the root `prepare` script does that instead.
+allowBuilds:
+  lefthook: false
+
+# glob 13 / minimatch 10 via remote-vue > @vue/test-utils > js-beautify: dev-only test dependency,
+# never shipped to the browser, and every fix is a major bump. Drop when js-beautify ships glob >= 14.0.6.
+audit:
+  ignorePrune: true
+  ignore:
+    - GHSA-g3hv-75wg-m249
+    - GHSA-c859-jr93-m5j4
+    - GHSA-qxr8-q827-836c
+    - GHSA-c6wh-w8c3-cv3g

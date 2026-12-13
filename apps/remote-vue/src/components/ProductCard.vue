@@ -1,7 +1,9 @@
 <script setup lang="ts">
 const props = defineProps<{ id: string; name: string; price: number }>()
 
-const price = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(props.price)
+const price = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(
+  props.price,
+)
 
 function addToCart() {
   window.dispatchEvent(new CustomEvent('cart:add', { detail: { id: props.id, name: props.name } }))
