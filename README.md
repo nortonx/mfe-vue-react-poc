@@ -55,7 +55,7 @@ Listeners are removed on unmount on both sides.
 | Lint and format   | Biome                                                                              | One tool for linting and formatting JS, TS, Vue `<script>` blocks, JSON, CSS and Markdown. `html.experimentalFullSupportEnabled` lets it see template usage, so `.vue` imports are not reported as unused. |
 | Git hooks         | Lefthook                                                                           | Pre-commit runs Biome on staged files, typecheck and unit tests. Installed by the root `prepare` script, so lefthook's own `postinstall` stays blocked (`allowBuilds: lefthook: false`).                   |
 | TypeScript        | 7 (native `tsc`) in remote-react; `@typescript/typescript6` in host and remote-vue | `vue-tsc` needs the TypeScript compiler JS API, which TS 7 does not ship yet ("API: not ready"). `vue-tsc` detects the `typescript6` alias and runs its TS 6 `tsc`.                                        |
-| CI                | GitHub Actions                                                                     | Lint, typecheck, unit tests, build and Playwright E2E on every PR and push to `main`.                                                                                                                      |
+| CI                | GitHub Actions                                                                     | Audit, lint, typecheck, unit tests, build and Playwright E2E on every PR and push to `main`.                                                                                                               |
 
 ## Run
 
