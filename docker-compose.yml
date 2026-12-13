@@ -1,0 +1,18 @@
+services:
+  host:
+    build:
+      context: .
+      args:
+        APP: host
+        REMOTE_VUE_URL: ${REMOTE_VUE_URL:-https://mfe-vue.nortonalmeida.dev}
+        REMOTE_REACT_URL: ${REMOTE_REACT_URL:-https://mfe-react.nortonalmeida.dev}
+  remote-vue:
+    build:
+      context: .
+      args:
+        APP: remote-vue
+  remote-react:
+    build:
+      context: .
+      args:
+        APP: remote-react
