@@ -14,3 +14,6 @@ pnpm workspace: `apps/host` (Vue 3, :5173), `apps/remote-vue` (:5174), `apps/rem
 - pnpm 12 enforces a 24h `minimumReleaseAge`. A release younger than that fails install; pick the previous version instead of adding `minimumReleaseAgeExclude`.
 - Biome formats Markdown too (tables get padded). Run `pnpm format` before committing docs; the pre-commit hook does it for staged files.
 - Lefthook pre-commit runs Biome, typecheck and unit tests. E2E runs in CI only.
+- Host remote URLs are build-time env vars (`REMOTE_VUE_URL`, `REMOTE_REACT_URL`, defaults in `docker-compose.yaml`). Rebuild the host after changing a remote's domain.
+- `nginx.conf` must keep `Access-Control-Allow-Origin`: without it the host cannot load remote chunks cross-origin.
+- The `Dockerfile` installs with `--ignore-scripts` because `.dockerignore` drops `.git` and `lefthook install` needs it.

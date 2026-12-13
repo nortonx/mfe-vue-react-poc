@@ -1,0 +1,8 @@
+.git
+**/node_modules
+**/dist
+evidence
+test-results
+playwright-report
+.playwright-mcp
+**/.__mf__temp
